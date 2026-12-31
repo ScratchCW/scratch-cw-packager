@@ -139,7 +139,7 @@ class Preview {
     if (canUseBlobWindow) {
       const url = URL.createObjectURL(new Blob([preview], {
         type: 'text/html'
-      })) + '#do-not-share-this-link-it-will-not-work-for-others';
+      })) + '#do-not-share-this-link-it-will-not-work-for-others-不要将本链接分享给他人-因为本链接对他人无效';
       this.window = window.open(url);
     } else {
       this.window = window.open('about:blank');

@@ -33,7 +33,7 @@ const allMessages = {
   /*===*/
 };
 
-const KNOWN_GOOD_LANGUAGES = ['en', 'es', 'ja', 'nl', 'it', 'sl'];
+const KNOWN_GOOD_LANGUAGES = Object.keys(allMessages);
 const getInitialLocale = () => [
   navigator.language.toLowerCase(),
   navigator.language.toLowerCase().split('-')[0]
