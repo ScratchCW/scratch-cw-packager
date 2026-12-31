@@ -116,7 +116,8 @@ export const downloadProject = async (projectData, progressCallback = () => {}, 
       if (type === 'sb2') {
         analysis = analyzeScratch2(projectData);
       }
-    }
+    },
+    assetHost: `${process.env.ASSET_HOST}/internalapi/asset/$id/get/`
   };
 
   const project = await downloadProjectFromBuffer(projectData, options);

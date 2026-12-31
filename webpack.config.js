@@ -13,6 +13,33 @@ const base = {
 const dist = path.resolve(__dirname, 'dist');
 const buildId = isProduction ? require('./src/build/generate-scaffolding-build-id') : null;
 
+// ENV设置
+if (isProduction || process.env.USE_ORIGIN) {
+    const PROJECT_SERVER = 'https://projects.scratch-cw.top';
+    const ASSET_SERVER = 'https://assets1.scratch-cw.top';
+    process.env.PROJECT_HOST = PROJECT_SERVER;
+    process.env.API_HOST = PROJECT_SERVER;
+    process.env.ASSET_HOST = `${ASSET_SERVER}/assets`;
+    process.env.BACKPACK_HOST = `${PROJECT_SERVER}/backpack`;
+    process.env.STATIC_HOST = `${PROJECT_SERVER}/staticServer`;
+    process.env.BASE_HOST = 'https://www.scratch-cw.top';
+    process.env.CLOUDDATA_HOST = 'wss://cloud.scratch-cw.top';
+    process.env.EXTENSION_HOST = 'https://extensions.scratch-cw.top';
+    process.env.EXTENSION_HOST_OLD = 'https://extensions.scratch-cw.top';
+} else {
+    const PROJECT_SERVER = 'http://127.0.0.1:8000';
+    const ASSET_SERVER = 'http://127.0.0.1:8000';
+    process.env.PROJECT_HOST = PROJECT_SERVER;
+    process.env.API_HOST = PROJECT_SERVER;
+    process.env.ASSET_HOST = `${ASSET_SERVER}/assets`;
+    process.env.BACKPACK_HOST = `${PROJECT_SERVER}/backpack`;
+    process.env.STATIC_HOST = `${PROJECT_SERVER}/staticServer`;
+    process.env.BASE_HOST = 'https://www.scratch-cw.top';
+    process.env.CLOUDDATA_HOST = 'wss://cloud.scratch-cw.top';
+    process.env.EXTENSION_HOST = 'https://extensions.scratch-cw.top';
+    process.env.EXTENSION_HOST_OLD = 'https://extensions.scratch-cw.top';
+}
+
 const getVersion = () => {
   if (process.env.VERSION) {
     return process.env.VERSION;
@@ -118,7 +145,16 @@ const makeScaffolding = ({full}) => ({
 const commonFrontendPlugins = () => [
   new webpack.DefinePlugin({
     'process.env.SCAFFOLDING_BUILD_ID': buildId ? JSON.stringify(buildId) : '("development-" + Math.random().toString().substring(2))',
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development')
+    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
+    'process.env.API_HOST': `"${process.env.API_HOST || 'https://api.scratch.mit.edu'}"`,
+    'process.env.ASSET_HOST': `"${process.env.ASSET_HOST || 'https://assets.scratch.mit.edu'}"`,
+    'process.env.BACKPACK_HOST': `"${process.env.BACKPACK_HOST || 'https://backpack.scratch.mit.edu'}"`,
+    'process.env.CLOUDDATA_HOST': `"${process.env.CLOUDDATA_HOST || 'clouddata.scratch.mit.edu'}"`,
+    'process.env.PROJECT_HOST': `"${process.env.PROJECT_HOST || 'http://192.168.8.104:8006'}"`,
+    'process.env.STATIC_HOST': `"${process.env.STATIC_HOST || 'https://uploads.scratch.mit.edu'}"`,
+    'process.env.BASE_HOST': `"${process.env.BASE_HOST}"`,
+    'process.env.EXTENSION_HOST': `"${process.env.EXTENSION_HOST || 'https://extensions.turbowarp.org'}"`,
+    'process.env.EXTENSION_HOST_OLD': `"${process.env.EXTENSION_HOST_OLD || 'https://extensions.turbowarp.org'}"`,
   })
 ];
 
